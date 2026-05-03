@@ -1,0 +1,80 @@
+{
+  "name": "maven-dependency-search",
+  "displayName": "Maven Dependency Search",
+  "description": "Search Maven Central and insert <dependency> coordinates into your pom.xml with one click. Supports fuzzy/wildcard search, advanced filters (groupId, artifactId, packaging), paginated results, and version picker.",
+  "version": "0.1.0",
+  "publisher": "yellowswimming",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yellowswimming/maven-dependency-search"
+  },
+  "homepage": "https://github.com/yellowswimming/maven-dependency-search#readme",
+  "bugs": {
+    "url": "https://github.com/yellowswimming/maven-dependency-search/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "maven",
+    "dependency",
+    "pom",
+    "pom.xml",
+    "java",
+    "search",
+    "maven central",
+    "spring",
+    "spring boot",
+    "artifact",
+    "groupId",
+    "artifactId"
+  ],
+  "activationEvents": [
+    "onCommand:mavenSearch.openSearch"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mavenSearch.openSearch",
+        "title": "🔍 搜索 Maven 依赖",
+        "category": "Maven"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "mavenSearch.openSearch",
+          "group": "maven@1",
+          "when": "editorTextFocus"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "mavenSearch.openSearch"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  }
+}
